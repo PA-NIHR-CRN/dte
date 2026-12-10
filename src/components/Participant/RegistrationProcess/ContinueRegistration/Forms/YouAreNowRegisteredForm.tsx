@@ -76,11 +76,10 @@ function YouAreNowRegisteredForm(props: YouAreNowRegisteredFormProps) {
 
   return (
     <>
-      {(error || (response && !Utils.ConvertResponseToDTEResponse(response)?.isSuccess)) && (
+      {error && (
         <ErrorMessageContainer
           axiosErrors={[error]}
           DTEAxiosErrors={[Utils.ConvertResponseToDTEResponse(response)?.errors]}
-          simpleErrors={[{ detail: content["error-codes-default-registration"] }]}
         />
       )}
       {Utils.ConvertResponseToDTEResponse(response)?.isSuccess && (
