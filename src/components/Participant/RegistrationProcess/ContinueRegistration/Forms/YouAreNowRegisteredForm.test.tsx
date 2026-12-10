@@ -1,6 +1,6 @@
 import { axe, toHaveNoViolations } from "jest-axe";
 import { createServer, Server } from "miragejs";
-import { render, screen } from "../../../../../Helper/test-utils";
+import { render } from "../../../../../Helper/test-utils";
 import "@testing-library/jest-dom";
 import YouAreNowRegisteredForm from "./YouAreNowRegisteredForm";
 import { ContinueRegistrationState } from "../../../../../types/ParticipantTypes";
@@ -42,10 +42,10 @@ const testData: ContinueRegistrationState = {
   healthConditionFormData: {
     conditions: ["Flu"],
   },
+  receivePublicInvolvementOpportunities: true,
 };
 const mockSetLoading = jest.fn();
 const mockSetLoadingText = jest.fn();
-const mockSetPrevRegistrationData = jest.fn();
 
 let server: Server;
 beforeAll(() => {

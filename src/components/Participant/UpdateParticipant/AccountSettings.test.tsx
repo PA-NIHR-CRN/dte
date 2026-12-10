@@ -72,7 +72,7 @@ describe("Account Settings display tests", () => {
     expect(await screen.findByText("Password")).toBeInTheDocument();
 
     const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(1);
+    expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute("href", "/");
     expect(links[0]).toHaveTextContent("Back");
 

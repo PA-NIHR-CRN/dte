@@ -126,6 +126,14 @@ function Home() {
               </StyledDTERouteLink>
               <StyledDTEContent>{content["account-areas-of-research-body"]}</StyledDTEContent>
               <DTEHR />
+              <StyledDTERouteLink to="/Participants/PublicInvolvement" renderStyle="standard">
+                <DTEHeader as="h2" $variant="h3" captionKey="reusable-public-involvement-header">
+                  {content["reusable-public-involvement-header"]}
+                </DTEHeader>
+                <ArrowForwardRoundedIcon />
+              </StyledDTERouteLink>
+              <StyledDTEContent>{content["account-public-involvement-body"]}</StyledDTEContent>
+              <DTEHR />
               <StyledDTERouteLink to="/Participants/MyDetails" renderStyle="standard">
                 <DTEHeader as="h2" $variant="h3" captionKey="reusable-personal-details-header">
                   {content["reusable-personal-details-header"]}

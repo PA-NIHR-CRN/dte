@@ -29,6 +29,7 @@ export type ContinueRegistrationState = {
   disabilityFormData: DisabilityFormData;
   disability2FormData: Disability2FormData;
   healthConditionFormData: HealthConditionFormData;
+  receivePublicInvolvementOpportunities: boolean | null;
 };
 
 export type Address = {

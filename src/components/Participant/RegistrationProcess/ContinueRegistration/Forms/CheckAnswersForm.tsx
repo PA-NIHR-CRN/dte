@@ -32,6 +32,14 @@ function CheckAnswersForm(props: CheckAnswersFormProps) {
   const { content } = useContext(ContentContext);
   const { initialStateData, changeStep } = props;
 
+  let opportunityContentKey = "reusable-not-provided";
+
+  if (initialStateData.receivePublicInvolvementOpportunities === true) {
+    opportunityContentKey = "reusable-yes";
+  } else if (initialStateData.receivePublicInvolvementOpportunities === false) {
+    opportunityContentKey = "reusable-no";
+  }
+
   return (
     <>
       <DTEHeader as="h1" captionKey="register2-check-answers-header">
@@ -222,11 +230,25 @@ function CheckAnswersForm(props: CheckAnswersFormProps) {
             </DTELinkButton>
           </dd>
         </div>
+        <div className="govuk-summary-list__row">
+          <dt className="govuk-summary-list__key">
+            <DTEContent>{content["public-involvement-label"]}</DTEContent>
+          </dt>
+          <dd className="govuk-summary-list__value">
+            <DTEContent>{content[opportunityContentKey]}</DTEContent>
+          </dd>
+          <dd className="govuk-summary-list__actions">
+            <DTELinkButton onClick={() => changeStep(8)}>
+              {content["reusable-change"]}{" "}
+              <StyledCheckHiddenText>{content["public-involvement-label"]}</StyledCheckHiddenText>
+            </DTELinkButton>
+          </dd>
+        </div>
       </dl>
 
       {content["register2-check-answers-body"]}
 
-      <DTEButton onClick={() => changeStep(9)}>{content["register2-check-answers-button-complete-reg"]}</DTEButton>
+      <DTEButton onClick={() => changeStep(10)}>{content["register2-check-answers-button-complete-reg"]}</DTEButton>
     </>
   );
 }

@@ -63,6 +63,7 @@ function YouAreNowRegisteredForm(props: YouAreNowRegisteredFormProps) {
         disability,
         disabilityDescription: disability ? data.disability2FormData.disabilityDescription : null,
         healthConditionInterests: data.healthConditionFormData.conditions,
+        receivePublicInvolvementOpportunities: data.receivePublicInvolvementOpportunities,
       },
     },
     { useCache: false }

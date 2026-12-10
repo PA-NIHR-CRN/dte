@@ -87,6 +87,7 @@ export function UserProvider({ children }: UserProviderProps) {
     healthConditionFormData: {
       conditions: [],
     } as HealthConditionFormData,
+    receivePublicInvolvementOpportunities: null,
     sexFormData: {
       sexAtBirth: "",
       genderAtBirth: "",

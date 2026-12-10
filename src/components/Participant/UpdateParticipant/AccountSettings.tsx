@@ -12,6 +12,7 @@ import Container from "../../Shared/Container/Container";
 import DTEBackLink from "../../Shared/UI/DTEBackLink/DTEBackLink";
 import DTEHeader from "../../Shared/UI/DTETypography/DTEHeader/DTEHeader";
 import DTELinkButton from "../../Shared/UI/DTELinkButton/DTELinkButton";
+import DTERouteLink from "../../Shared/UI/DTERouteLink/DTERouteLink";
 import UpdateEmailForm from "./Forms/UpdateEmailForm";
 import UpdatePasswordForm from "./Forms/UpdatePasswordForm";
 import DTEContent from "../../Shared/UI/DTETypography/DTEContent/DTEContent";
@@ -20,6 +21,7 @@ import { UserContext } from "../../../context/UserContext";
 
 interface UserDataState {
   currentEmail: string;
+  receivePublicInvolvementOpportunities: boolean | null;
 }
 
 const StyledWrapper = styled.div`
@@ -90,6 +92,10 @@ function AccountSettings() {
       if (DTEDetailsResponse) {
         const stateData: UserDataState = {
           currentEmail: DTEDetailsResponse.email,
+          receivePublicInvolvementOpportunities:
+            typeof DTEDetailsResponse.receivePublicInvolvementOpportunities === "boolean"
+              ? DTEDetailsResponse.receivePublicInvolvementOpportunities
+              : null,
         };
         setUserData(stateData);
       }
@@ -99,6 +105,14 @@ function AccountSettings() {
   useEffect(() => {
     ReactGA.pageview(gaURL);
   }, [gaURL]);
+
+  let opportunityContentKey = "reusable-not-provided";
+
+  if (userData?.receivePublicInvolvementOpportunities === true) {
+    opportunityContentKey = "reusable-yes";
+  } else if (userData?.receivePublicInvolvementOpportunities === false) {
+    opportunityContentKey = "reusable-no";
+  }
 
   return (
     <DocumentTitle title={pageTitle}>
@@ -139,12 +153,27 @@ function AccountSettings() {
                       </DTELinkButton>
                     </dd>
                   </div>
+                  <div className="govuk-summary-list__row">
+                    <dt className="govuk-summary-list__key">
+                      <DTEContent>{content["public-involvement-label"]}</DTEContent>
+                    </dt>
+                    <dd className="govuk-summary-list__value">
+                      <DTEContent>{content[opportunityContentKey]}</DTEContent>
+                    </dd>
+                    <dd className="govuk-summary-list__actions">
+                      <DTERouteLink to="/Participants/PublicInvolvement" renderStyle="standard">
+                        {content["reusable-change"]}{" "}
+                        <StyledHiddenText>{content["public-involvement-label"]}</StyledHiddenText>
+                      </DTERouteLink>
+                    </dd>
+                  </div>
                 </dl>
               )}
-              {error && (
+              {(error || (response && !Utils.ConvertResponseToDTEResponse(response)?.isSuccess)) && (
                 <ErrorMessageContainer
                   axiosErrors={[error]}
                   DTEAxiosErrors={[Utils.ConvertResponseToDTEResponse(response)?.errors]}
+                  simpleErrors={[{ detail: content["public-involvement-load-error"] }]}
                 />
               )}
             </>

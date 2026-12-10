@@ -47,6 +47,7 @@ const blankTestData: ContinueRegistrationState = {
   healthConditionFormData: {
     conditions: [],
   } as HealthConditionFormData,
+  receivePublicInvolvementOpportunities: null,
 };
 
 const populatedTestData: ContinueRegistrationState = {
@@ -83,6 +84,7 @@ const populatedTestData: ContinueRegistrationState = {
   healthConditionFormData: {
     conditions: ["Flu"],
   },
+  receivePublicInvolvementOpportunities: false,
 };
 
 describe("Check Answers Form displays data correctly", () => {

@@ -32,6 +32,7 @@ import { ContentContext } from "../../../../context/ContentContext";
 import { UserContext } from "../../../../context/UserContext";
 import Cookies from "js-cookie";
 import calculatePercentageComplete from "../../../../Helper/calculatePercentageComplete/calculatePercentageComplete";
+import PublicInvolvementForm from "../../../Shared/FormElements/PublicInvolvementForm";
 
 const PercentageGrid = styled(Grid)`
   && {
@@ -59,11 +60,11 @@ function ContinueRegistration() {
   const justMounted = useRef(true);
 
   useEffect(() => {
-    if (activeStep === 8) {
+    if (activeStep === 9) {
       setChanging(true);
       return;
     }
-    if (activeStep === 9) {
+    if (activeStep === 10) {
       setChanging(false);
     }
   }, [activeStep]);
@@ -169,7 +170,7 @@ function ContinueRegistration() {
         activeStep !== 3 &&
         (activeStep !== 5 || registrationData.disabilityFormData.disability !== "yes")
       ) {
-        setActiveStep(8);
+        setActiveStep(9);
       } else {
         handleNext();
       }
@@ -204,12 +205,12 @@ function ContinueRegistration() {
     if (cancelData) {
       setRegistrationData(cancelData);
     }
-    setActiveStep(8);
+    setActiveStep(9);
   };
 
   const nextButtonText = useMemo(
     () => (changing ? content["reusable-save"] : content["reusable-button-continue"]),
-    [changing]
+    [changing, content]
   );
 
   const getStepContent = (step: number) => {
@@ -347,8 +348,17 @@ function ContinueRegistration() {
           />
         );
       case 8:
-        return <CheckAnswersForm initialStateData={registrationData} changeStep={setActiveStep} />;
+        return (
+          <PublicInvolvementForm
+            value={registrationData.receivePublicInvolvementOpportunities}
+            onSave={(value) => setRegistrationData((old) => ({ ...old, receivePublicInvolvementOpportunities: value }))}
+            onCancel={changing ? handleCancel : undefined}
+            saveText={nextButtonText}
+          />
+        );
       case 9:
+        return <CheckAnswersForm initialStateData={registrationData} changeStep={setActiveStep} />;
+      case 10:
         return (
           <YouAreNowRegisteredForm data={registrationData} setLoading={setLoading} setLoadingText={setLoadingText} />
         );
@@ -395,12 +405,16 @@ function ContinueRegistration() {
         setGaURL("/registration/areasofresearch");
         break;
       case 8:
+        setPageTitle(content["public-involvement-question"]);
+        setGaURL("/registration/public-involvement");
+        break;
+      case 9:
         setPageTitle(
           "Check your answers before completing your registration - Volunteer Registration - Be Part of Research"
         );
         setGaURL("/registration/checkyouranswers");
         break;
-      case 9:
+      case 10:
         setPageTitle("Thank you for registering with Be Part of Research - Volunteer Account - Be Part of Research");
         setGaURL("/registration/complete");
         break;
@@ -467,7 +481,7 @@ function ContinueRegistration() {
       <>
         {isInNHSApp && (
           <>
-            {!(activeStep === 0 || activeStep === 8 || activeStep === 9) && (
+            {!(activeStep === 0 || activeStep === 9 || activeStep === 10) && (
               <div className="nhsuk-width-container ">
                 <DTEBackLink
                   title={content["reusable-aria-go-back"]}
@@ -486,16 +500,16 @@ function ContinueRegistration() {
         {response && (
           <>
             <div role="complementary">
-              {activeStep < 9 && (
+              {activeStep < 10 && (
                 <DTEStepper
                   variant="progress"
                   position="static"
                   nextButton={<div />}
                   backButton={<div />}
-                  steps={14}
+                  steps={15}
                   LinearProgressProps={{
                     ...LinearProps,
-                    value: calculatePercentageComplete(activeStep + 5, 13),
+                    value: calculatePercentageComplete(activeStep + 5, 14),
                   }}
                   ref={stepperRef}
                 />
@@ -505,7 +519,7 @@ function ContinueRegistration() {
                   <Grid item />
                 ) : (
                   <Grid item>
-                    {!(activeStep === 0 || activeStep === 8 || activeStep === 9) && !isInNHSApp && (
+                    {!(activeStep === 0 || activeStep === 9 || activeStep === 10) && !isInNHSApp && (
                       <DTEBackLink
                         title={content["reusable-aria-go-back"]}
                         linkText={content["reusable-back-link"]}
@@ -515,9 +529,9 @@ function ContinueRegistration() {
                   </Grid>
                 )}
                 <Grid item>
-                  {activeStep < 9 && (
+                  {activeStep < 10 && (
                     <DTEContent aria-hidden>
-                      {calculatePercentageComplete(activeStep + 5, 13)}% {content["reusable-progress-complete"]}
+                      {calculatePercentageComplete(activeStep + 5, 14)}% {content["reusable-progress-complete"]}
                     </DTEContent>
                   )}
                 </Grid>
