@@ -11,21 +11,30 @@ import Honeypot from "../Honeypot/Honeypot";
 import useMediaQuery from "@material-ui/core/useMediaQuery";
 import { useTheme } from "@material-ui/core/styles";
 interface Props {
-  value: boolean | null;
-  onSave: (value: boolean) => void | Promise<void>;
-  onCancel?: () => void;
-  saveText: string;
+  readonly value: boolean | null;
+  readonly onSave: (value: boolean) => void | Promise<void>;
+  readonly onCancel?: () => void;
+  readonly saveText: string;
 }
 function PublicInvolvementForm({ value, onSave, onCancel, saveText }: Props) {
   const { content } = useContext(ContentContext);
   const theme = useTheme();
   const headerVariant = useMediaQuery(theme.breakpoints.down("xs")) ? "h2" : "h1";
+
+  let defaultPreference = "";
+
+  if (value === true) {
+    defaultPreference = "yes";
+  } else if (value === false) {
+    defaultPreference = "no";
+  }
+
   const {
     control,
     handleSubmit,
     formState: { isSubmitting },
   } = useForm({
-    defaultValues: { preference: value === null ? "" : value ? "yes" : "no" },
+    defaultValues: { preference: defaultPreference },
   });
   useEffect(() => {
     if (document.getElementsByClassName("nhsuk-error-message")[0]) Utils.FocusOnError();

@@ -106,6 +106,14 @@ function AccountSettings() {
     ReactGA.pageview(gaURL);
   }, [gaURL]);
 
+  let opportunityContentKey = "reusable-not-provided";
+
+  if (userData?.receivePublicInvolvementOpportunities === true) {
+    opportunityContentKey = "reusable-yes";
+  } else if (userData?.receivePublicInvolvementOpportunities === false) {
+    opportunityContentKey = "reusable-no";
+  }
+
   return (
     <DocumentTitle title={pageTitle}>
       <StyledWrapper role="main" id="main" ref={containerRef}>
@@ -150,11 +158,7 @@ function AccountSettings() {
                       <DTEContent>{content["public-involvement-label"]}</DTEContent>
                     </dt>
                     <dd className="govuk-summary-list__value">
-                      <DTEContent>
-                        {userData.receivePublicInvolvementOpportunities === null
-                          ? content["reusable-not-provided"]
-                          : content[userData.receivePublicInvolvementOpportunities ? "reusable-yes" : "reusable-no"]}
-                      </DTEContent>
+                      <DTEContent>{content[opportunityContentKey]}</DTEContent>
                     </dd>
                     <dd className="govuk-summary-list__actions">
                       <DTERouteLink to="/Participants/PublicInvolvement" renderStyle="standard">
