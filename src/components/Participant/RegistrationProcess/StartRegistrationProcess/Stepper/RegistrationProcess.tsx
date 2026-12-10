@@ -224,10 +224,10 @@ function RegsitrationProcess() {
               position="static"
               nextButton={<div />}
               backButton={<div />}
-              steps={14}
+              steps={15}
               LinearProgressProps={{
                 ...LinearProps,
-                value: calculatePercentageComplete(activeStep, 13),
+                value: calculatePercentageComplete(activeStep, 14),
               }}
               ref={stepperRef}
             />
@@ -249,7 +249,7 @@ function RegsitrationProcess() {
               </Grid>
               <Grid item>
                 <DTEContent aria-hidden>
-                  {calculatePercentageComplete(activeStep, 13)}% {content["reusable-progress-complete"]}
+                  {calculatePercentageComplete(activeStep, 14)}% {content["reusable-progress-complete"]}
                 </DTEContent>
               </Grid>
             </PercentageGrid>

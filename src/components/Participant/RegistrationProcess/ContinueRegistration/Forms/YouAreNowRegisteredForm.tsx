@@ -63,6 +63,7 @@ function YouAreNowRegisteredForm(props: YouAreNowRegisteredFormProps) {
         disability,
         disabilityDescription: disability ? data.disability2FormData.disabilityDescription : null,
         healthConditionInterests: data.healthConditionFormData.conditions,
+        receivePublicInvolvementOpportunities: data.receivePublicInvolvementOpportunities,
       },
     },
     { useCache: false }
@@ -75,10 +76,11 @@ function YouAreNowRegisteredForm(props: YouAreNowRegisteredFormProps) {
 
   return (
     <>
-      {error && (
+      {(error || (response && !Utils.ConvertResponseToDTEResponse(response)?.isSuccess)) && (
         <ErrorMessageContainer
           axiosErrors={[error]}
           DTEAxiosErrors={[Utils.ConvertResponseToDTEResponse(response)?.errors]}
+          simpleErrors={[{ detail: content["error-codes-default-registration"] }]}
         />
       )}
       {Utils.ConvertResponseToDTEResponse(response)?.isSuccess && (

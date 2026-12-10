@@ -8,6 +8,7 @@ import ContinueRegistration from "../components/Participant/RegistrationProcess/
 import Home from "../components/Shared/Home/Home";
 import AreasOfResearch from "../components/Participant/UpdateParticipant/AreasOfResearch";
 import AccountSettings from "../components/Participant/UpdateParticipant/AccountSettings";
+import PublicInvolvement from "../components/Participant/UpdateParticipant/PublicInvolvement";
 import UpdateEmailSuccess from "../components/Participant/UpdateParticipant/Forms/UpdateEmailSuccess";
 import CloseAccount from "../components/Participant/UpdateParticipant/CloseAccount";
 import UpdatePasswordSuccess from "../components/Participant/UpdateParticipant/Forms/UpdatePasswordSuccess";
@@ -58,6 +59,16 @@ export default [
     strict
     exact
     key="areasofresearch"
+  />,
+  <ProtectedRoute
+    path="/Participants/PublicInvolvement"
+    render={() => {
+      ReactGA.pageview("/MyAccount/PublicInvolvement");
+      return <PublicInvolvement />;
+    }}
+    strict
+    exact
+    key="publicinvolvement"
   />,
   <Route
     path="/Participants/EmailUpdated"

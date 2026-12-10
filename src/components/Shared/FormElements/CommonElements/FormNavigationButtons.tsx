@@ -7,19 +7,20 @@ export interface FormNavigationButtonsProps {
   nextButtonText: string;
   cancelButtonText?: string;
   onCancel?: () => void;
+  disabled?: boolean;
 }
 
 function FormNavigationButtons(props: FormNavigationButtonsProps) {
-  const { nextButtonText, showCancelButton, cancelButtonText, onCancel } = props;
+  const { nextButtonText, showCancelButton, cancelButtonText, onCancel, disabled } = props;
 
   return (
     <Grid container direction="row" justifyContent="flex-start" alignItems="center" spacing={1}>
       <Grid item>
-        <DTEButton>{nextButtonText}</DTEButton>
+        <DTEButton disabled={disabled}>{nextButtonText}</DTEButton>
       </Grid>
       {showCancelButton && onCancel && (
         <Grid item>
-          <DTELinkButton type="button" padded onClick={() => onCancel()}>
+          <DTELinkButton type="button" padded disabled={disabled} onClick={() => onCancel()}>
             {cancelButtonText}
           </DTELinkButton>
         </Grid>

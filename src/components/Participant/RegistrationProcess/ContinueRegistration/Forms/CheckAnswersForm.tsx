@@ -222,11 +222,29 @@ function CheckAnswersForm(props: CheckAnswersFormProps) {
             </DTELinkButton>
           </dd>
         </div>
+        <div className="govuk-summary-list__row">
+          <dt className="govuk-summary-list__key">
+            <DTEContent>{content["public-involvement-label"]}</DTEContent>
+          </dt>
+          <dd className="govuk-summary-list__value">
+            <DTEContent>
+              {initialStateData.receivePublicInvolvementOpportunities === null
+                ? content["reusable-not-provided"]
+                : content[initialStateData.receivePublicInvolvementOpportunities ? "reusable-yes" : "reusable-no"]}
+            </DTEContent>
+          </dd>
+          <dd className="govuk-summary-list__actions">
+            <DTELinkButton onClick={() => changeStep(8)}>
+              {content["reusable-change"]}{" "}
+              <StyledCheckHiddenText>{content["public-involvement-label"]}</StyledCheckHiddenText>
+            </DTELinkButton>
+          </dd>
+        </div>
       </dl>
 
       {content["register2-check-answers-body"]}
 
-      <DTEButton onClick={() => changeStep(9)}>{content["register2-check-answers-button-complete-reg"]}</DTEButton>
+      <DTEButton onClick={() => changeStep(10)}>{content["register2-check-answers-button-complete-reg"]}</DTEButton>
     </>
   );
 }
